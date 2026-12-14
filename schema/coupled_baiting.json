@@ -69,9 +69,9 @@
                                     "intervention_interval": 10,
                                     "maximum_water_corrections": 2,
                                     "bias_window_length": 200,
-                                    "lickspout_offset_delta": 0.1,
+                                    "lickspout_offset_delta": 0.2,
                                     "reward_fraction": 0.8,
-                                    "trial_threshold": 100
+                                    "trial_threshold": 50
                                 },
                                 "is_baiting": true,
                                 "reward_probability_parameters": {
@@ -153,9 +153,9 @@
                                     "intervention_interval": 10,
                                     "maximum_water_corrections": 2,
                                     "bias_window_length": 200,
-                                    "lickspout_offset_delta": 0.1,
+                                    "lickspout_offset_delta": 0.2,
                                     "reward_fraction": 0.5,
-                                    "trial_threshold": 100
+                                    "trial_threshold": 50
                                 },
                                 "is_baiting": true,
                                 "reward_probability_parameters": {
@@ -264,9 +264,9 @@
                                 "intervention_interval": 10,
                                 "maximum_water_corrections": 2,
                                 "bias_window_length": 200,
-                                "lickspout_offset_delta": 0.1,
+                                "lickspout_offset_delta": 0.2,
                                 "reward_fraction": 0.5,
-                                "trial_threshold": 100
+                                "trial_threshold": 50
                             },
                             "is_baiting": true,
                             "reward_probability_parameters": {
@@ -374,9 +374,9 @@
                                 "intervention_interval": 10,
                                 "maximum_water_corrections": 2,
                                 "bias_window_length": 200,
-                                "lickspout_offset_delta": 0.1,
+                                "lickspout_offset_delta": 0.2,
                                 "reward_fraction": 0.5,
-                                "trial_threshold": 100
+                                "trial_threshold": 50
                             },
                             "is_baiting": true,
                             "reward_probability_parameters": {
@@ -484,9 +484,9 @@
                                 "intervention_interval": 10,
                                 "maximum_water_corrections": 2,
                                 "bias_window_length": 200,
-                                "lickspout_offset_delta": 0.1,
+                                "lickspout_offset_delta": 0.2,
                                 "reward_fraction": 0.5,
-                                "trial_threshold": 100
+                                "trial_threshold": 50
                             },
                             "is_baiting": true,
                             "reward_probability_parameters": {
@@ -590,9 +590,9 @@
                                 "intervention_interval": 20,
                                 "maximum_water_corrections": 2,
                                 "bias_window_length": 200,
-                                "lickspout_offset_delta": 0.1,
+                                "lickspout_offset_delta": 0.2,
                                 "reward_fraction": 0.5,
-                                "trial_threshold": 100
+                                "trial_threshold": 50
                             },
                             "is_baiting": true,
                             "reward_probability_parameters": {
@@ -704,9 +704,9 @@
                                 "intervention_interval": 20,
                                 "maximum_water_corrections": 2,
                                 "bias_window_length": 200,
-                                "lickspout_offset_delta": 0.1,
+                                "lickspout_offset_delta": 0.2,
                                 "reward_fraction": 0.5,
-                                "trial_threshold": 100
+                                "trial_threshold": 50
                             },
                             "is_baiting": true,
                             "reward_probability_parameters": {
