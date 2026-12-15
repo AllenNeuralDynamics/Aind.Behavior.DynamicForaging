@@ -1,7 +1,7 @@
 {
     "pkg_location": "aind_behavior_dynamic_foraging_curricula.coupled_baiting",
     "name": "Coupled Baiting",
-    "version": "0.4.4",
+    "version": "0.4.5",
     "graph": {
         "nodes": {
             "0": {
