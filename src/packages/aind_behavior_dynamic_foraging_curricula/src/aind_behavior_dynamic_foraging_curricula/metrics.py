@@ -98,11 +98,11 @@ def metrics_from_dataset(
     warmup_end_conditions_met = None
     if warmup_spec := trial_generator_spec.get("warmup_generator_spec"):
         end_conditions = WarmupTrialGenerationEndConditions.model_validate(
-                warmup_spec["trial_generation_end_parameters"]
-            )
+            warmup_spec["trial_generation_end_parameters"]
+        )
         warmup_end_conditions_met = WarmupTrialGenerator.evaluate_warmup_end_conditions(
-                [t["is_right_choice"] for t in trial_outcomes], end_conditions
-            )
+            [t["is_right_choice"] for t in trial_outcomes], end_conditions
+        )
 
     foraging_efficiency_per_session = [] if not prev_metrics else prev_metrics.foraging_efficiency_per_session
     unignored_trials_per_session = [] if not prev_metrics else prev_metrics.unignored_trials_per_session
