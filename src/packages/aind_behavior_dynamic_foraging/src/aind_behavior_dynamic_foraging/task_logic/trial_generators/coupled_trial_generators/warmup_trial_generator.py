@@ -59,10 +59,21 @@ class WarmupTrialGenerator(BaseCoupledTrialGenerator):
         """
         Check if end conditions are met to stop session
         """
+        return self.evaluate_warmup_end_conditions(
+            self.is_right_choice_history, self.spec.trial_generation_end_parameters
+        )
 
-        end_conditions = self.spec.trial_generation_end_parameters
+    @staticmethod
+    def evaluate_warmup_end_conditions(
+        is_right_choice_history: list, end_conditions: WarmupTrialGenerationEndConditions
+    ) -> bool:
+        """
+        Evaluate warmup end conditions on a choice history (True=right, False=left, None=ignored).
+
+        This is exposed (rather than private) so curriculum evaluation can reuse the same end conditions.
+        """
         win = end_conditions.evaluation_window
-        choice_history = self.is_right_choice_history[-win:] if win > 0 else self.is_right_choice_history
+        choice_history = is_right_choice_history[-win:] if win > 0 else is_right_choice_history
 
         choice_len = len(choice_history)
         left_choices = choice_history.count(False)
@@ -72,7 +83,7 @@ class WarmupTrialGenerator(BaseCoupledTrialGenerator):
         finish_ratio = 0 if choice_len == 0 else (unignored) / choice_len
         choice_ratio = 0 if unignored == 0 else right_choices / (unignored)
         if (
-            len(self.is_right_choice_history) >= end_conditions.min_trial
+            len(is_right_choice_history) >= end_conditions.min_trial
             and finish_ratio >= end_conditions.min_response_rate
             and abs(choice_ratio - 0.5) <= end_conditions.max_choice_bias
         ):
@@ -80,7 +91,7 @@ class WarmupTrialGenerator(BaseCoupledTrialGenerator):
                 "Warmup trial generation end conditions met: "
                 "total trials=%s, "
                 "finish ratio=%s, "
-                "choice bias=%s" % (len(self.is_right_choice_history), finish_ratio, abs(choice_ratio - 0.5))
+                "choice bias=%s" % (len(is_right_choice_history), finish_ratio, abs(choice_ratio - 0.5))
             )
             return True
 
@@ -88,7 +99,7 @@ class WarmupTrialGenerator(BaseCoupledTrialGenerator):
             "Warmup trial generation end conditions are not met: "
             "total trials=%s, "
             "finish ratio=%s, "
-            "choice bias=%s" % (len(self.is_right_choice_history), finish_ratio, abs(choice_ratio - 0.5))
+            "choice bias=%s" % (len(is_right_choice_history), finish_ratio, abs(choice_ratio - 0.5))
         )
         return False
 

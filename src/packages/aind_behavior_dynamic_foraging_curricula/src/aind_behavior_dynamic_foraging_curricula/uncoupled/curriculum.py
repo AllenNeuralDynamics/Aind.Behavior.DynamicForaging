@@ -32,7 +32,7 @@ TModel = TypeVar("TModel", bound=pydantic.BaseModel)
 # warmup
 @StageTransition
 def st_stage_1_warmup_to_stage_1(metrics: DynamicForagingMetrics) -> bool:
-    return bool(metrics.consecutive_sessions_at_current_stage >= 1)
+    return bool(metrics.warmup_end_conditions_met)
 
 
 @StageTransition

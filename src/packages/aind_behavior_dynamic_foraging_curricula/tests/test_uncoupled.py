@@ -18,6 +18,7 @@ def make_metrics(
     total_sessions: int = 1,
     consecutive_sessions_at_current_stage: int = 1,
     stage_name: str = "STAGE_1_WARMUP",
+    warmup_end_conditions_met: bool = None,
 ) -> DynamicForagingMetrics:
     return DynamicForagingMetrics(
         foraging_efficiency_per_session=foraging_efficiency_per_session or [0.0],
@@ -25,6 +26,7 @@ def make_metrics(
         total_sessions=total_sessions,
         consecutive_sessions_at_current_stage=consecutive_sessions_at_current_stage,
         stage_name=stage_name,
+        warmup_end_conditions_met=warmup_end_conditions_met,
     )
 
 
@@ -55,15 +57,16 @@ class TestWarmupTransitions(unittest.TestCase):
         updated = TRAINER.evaluate(self.trainer_state, metrics)
         self.assertEqual(updated.stage.name, "STAGE_2")
 
-    def test_warmup_to_stage_1_after_first_session(self):
-        metrics = make_metrics(
-            unignored_trials_per_session=[100],
-            foraging_efficiency_per_session=[0.4],
-            consecutive_sessions_at_current_stage=1,
-            stage_name="STAGE_1_WARMUP",
-        )
+    def test_warmup_to_stage_1_when_end_conditions_met(self):
+        metrics = make_metrics(stage_name="STAGE_1_WARMUP", warmup_end_conditions_met=True)
         updated = TRAINER.evaluate(self.trainer_state, metrics)
         self.assertEqual(updated.stage.name, "STAGE_1")
+
+    def test_warmup_stays_when_end_conditions_not_met(self):
+        for value in (False, None):
+            metrics = make_metrics(stage_name="STAGE_1_WARMUP", warmup_end_conditions_met=value)
+            updated = TRAINER.evaluate(self.trainer_state, metrics)
+            self.assertEqual(updated.stage.name, "STAGE_1_WARMUP")
 
 
 class TestStage1Transitions(unittest.TestCase):

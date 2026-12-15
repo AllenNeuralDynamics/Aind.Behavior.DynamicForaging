@@ -4,6 +4,10 @@ from typing import Annotated, List, Literal, Optional
 
 from aind_behavior_curriculum import Metrics
 from aind_behavior_dynamic_foraging.data_contract import dataset as df_foraging_dataset
+from aind_behavior_dynamic_foraging.task_logic.trial_generators.coupled_trial_generators.warmup_trial_generator import (
+    WarmupTrialGenerationEndConditions,
+    WarmupTrialGenerator,
+)
 from aind_behavior_dynamic_foraging.task_logic.utils.calculate_foraging_efficiency import calculate_foraging_efficiency
 from pydantic import BeforeValidator, Field
 
@@ -33,6 +37,10 @@ class DynamicForagingMetrics(Metrics):
     total_sessions: int = Field(ge=0, description="Total sessions completed.")
     consecutive_sessions_at_current_stage: int = Field(ge=0, description="Last consecutive sessions at current stage.")
     stage_name: STAGE_NAMES = Field(description="Stage name of session.")
+    warmup_end_conditions_met: Optional[bool] = Field(
+        default=None,
+        description="Whether the last session met the warmup end conditions. None if not evaluated (non-warmup session).",
+    )
 
 
 def metrics_from_dataset(
@@ -87,6 +95,15 @@ def metrics_from_dataset(
         prev_metrics = None
         prev_stage = None
 
+    warmup_end_conditions_met = None
+    if warmup_spec := trial_generator_spec.get("warmup_generator_spec"):
+        end_conditions = WarmupTrialGenerationEndConditions.model_validate(
+                warmup_spec["trial_generation_end_parameters"]
+            )
+        warmup_end_conditions_met = WarmupTrialGenerator.evaluate_warmup_end_conditions(
+                [t["is_right_choice"] for t in trial_outcomes], end_conditions
+            )
+
     foraging_efficiency_per_session = [] if not prev_metrics else prev_metrics.foraging_efficiency_per_session
     unignored_trials_per_session = [] if not prev_metrics else prev_metrics.unignored_trials_per_session
     total_sessions = 0 if not prev_metrics else prev_metrics.total_sessions
@@ -101,6 +118,7 @@ def metrics_from_dataset(
         total_sessions=total_sessions + 1,
         consecutive_sessions_at_current_stage=consecutive_sessions_at_current_stage + 1,
         stage_name=stage_name,
+        warmup_end_conditions_met=warmup_end_conditions_met,
     )
 
 

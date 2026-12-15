@@ -27,15 +27,19 @@ def _make_trial(
 
 
 def _patch_dataset(
-    trials: list[dict], is_baiting: bool = True, prev_metrics: Optional[dict] = None, stage_name: str = "STAGE_1"
+    trials: list[dict],
+    is_baiting: bool = True,
+    prev_metrics: Optional[dict] = None,
+    stage_name: str = "STAGE_1",
+    spec_extra: Optional[dict] = None,
 ):
     """Patch df_foraging_dataset with a mock matching the access pattern in metrics_from_dataset."""
 
     # software events
     mock_trial_spec = MagicMock()
     mock_trial_spec.data = {"data": MagicMock()}
-    mock_trial_spec.data["data"].iloc.__getitem__ = MagicMock(return_value={"is_baiting": is_baiting})
-    mock_trial_spec.data["data"].iloc[-1] = {"is_baiting": is_baiting}
+    spec = {"is_baiting": is_baiting, **(spec_extra or {})}
+    mock_trial_spec.data["data"].iloc.__getitem__ = MagicMock(return_value=spec)
 
     # trial outcomes
     mock_trial_outcome = MagicMock()
@@ -80,6 +84,29 @@ class TestMetricsFromDataset(unittest.TestCase):
 
         self.tmp_dir = tempfile.mkdtemp()
         self.tmp_path = Path(self.tmp_dir)
+
+    def test_warmup_end_conditions_none_without_warmup_spec(self):
+        with _patch_dataset([_make_trial(True, True, 0.7, 0.3)]):
+            result = metrics_from_dataset(self.tmp_path)
+        self.assertIsNone(result.warmup_end_conditions_met)
+
+    def test_warmup_end_conditions_evaluated_from_logged_spec(self):
+        spec = {
+            "warmup_generator_spec": {
+                "trial_generation_end_parameters": {
+                    "min_trial": 50,
+                    "max_choice_bias": 0.1,
+                    "min_response_rate": 0.8,
+                    "evaluation_window": 20,
+                }
+            }
+        }
+        met = [_make_trial(i % 2 == 0, True, 0.7, 0.3) for i in range(60)]
+        not_met = [_make_trial(True, True, 0.7, 0.3) for _ in range(60)]
+        with _patch_dataset(met, stage_name="STAGE_1_WARMUP", spec_extra=spec):
+            self.assertTrue(metrics_from_dataset(self.tmp_path).warmup_end_conditions_met)
+        with _patch_dataset(not_met, stage_name="STAGE_1_WARMUP", spec_extra=spec):
+            self.assertFalse(metrics_from_dataset(self.tmp_path).warmup_end_conditions_met)
 
     def test_no_previous_metrics_total_sessions_is_one(self):
         trials = [_make_trial(True, True, 0.7, 0.3)]
