@@ -52,7 +52,7 @@ namespace AindDynamicForagingDataSchema
         public AindDynamicForagingRig()
         {
             _aindBehaviorServicesPkgVersion = "0.13.8";
-            _version = "0.4.3";
+            _version = "0.4.4";
             _triggeredCameraController = new CameraControllerSpinnakerCamera();
             _harpBehavior = new HarpBehavior();
             _harpClockGenerator = new HarpWhiteRabbit();
@@ -456,7 +456,7 @@ namespace AindDynamicForagingDataSchema
             _name = "AindDynamicForaging";
             _description = "";
             _taskParameters = new AindDynamicForagingTaskParameters();
-            _version = "0.4.3";
+            _version = "0.4.4";
         }
     
         protected AindDynamicForagingTaskLogic(AindDynamicForagingTaskLogic other)

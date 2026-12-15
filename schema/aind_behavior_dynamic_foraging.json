@@ -9,8 +9,8 @@
           "type": "string"
         },
         "version": {
-          "const": "0.4.3",
-          "default": "0.4.3",
+          "const": "0.4.4",
+          "default": "0.4.4",
           "title": "Version",
           "type": "string"
         },
@@ -165,8 +165,8 @@
           "description": "Parameters of the task logic"
         },
         "version": {
-          "const": "0.4.3",
-          "default": "0.4.3",
+          "const": "0.4.4",
+          "default": "0.4.4",
           "title": "Version",
           "type": "string"
         },
