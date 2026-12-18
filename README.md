@@ -50,6 +50,13 @@ The workflow can thus be executed using the [Bonsai CLI](https://bonsai-rx.org/d
 
 However, for a better experiment management user experience, it is recommended to use the provided experiment launcher below.
 
+### Starting and stopping over sprig
+
+The workflow also serves `Start` and `Stop` over the [sprig](https://github.com/bruno-f-cruz/sprig) protocol, doing what the `START` and `STOP` buttons do.
+It listens on `zmq://localhost`, ports 5620 (requests) and 5621 (events).
+The generated Python client is `aind_behavior_dynamic_foraging.protocol.DynamicForagingProtocol`.
+The Python client needs the `protocol` extra: `pip install aind-behavior-dynamic-foraging[protocol]`.
+
 ## [> ] CLI tools
 
 ### Task CLI

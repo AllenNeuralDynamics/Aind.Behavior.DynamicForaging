@@ -1,0 +1,38 @@
+sprig: 1
+protocol: DynamicForaging
+version: 0.1.0
+description: Start and stop the dynamic foraging session, the same as the START and STOP buttons of the workflow.
+
+endpoints:
+  zmq: {rpc: 5620, events: 5621}
+  http: {port: 5622}
+
+operations:
+  Start:
+    request: StartRequest
+    reply: StartReply
+    errors: [AlreadyRunning, StartTimedOut]
+    description: Start the session; replies once the experiment is running
+  Stop:
+    request: StopRequest
+    reply: StopReply
+    errors: [NotRunning]
+    description: Stop the session
+
+types:
+  StartRequest: {}
+
+  StartReply: {}
+
+  StopRequest: {}
+
+  StopReply: {}
+
+  AlreadyRunning: {}
+
+  StartTimedOut:
+    properties:
+      WaitedS: {type: number, description: Seconds waited for the experiment to start}
+    required: [WaitedS]
+
+  NotRunning: {}

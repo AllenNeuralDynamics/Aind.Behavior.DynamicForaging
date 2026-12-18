@@ -33,6 +33,7 @@ Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.DynamicForagin
 
 [project.optional-dependencies]
 data = ["contraqctor>=0.6.0"]
+protocol = ["sprigpy>=0.1.0"]
 
 [project.scripts]
 dynamic-foraging = "aind_behavior_dynamic_foraging.cli:main"
@@ -40,6 +41,7 @@ dynamic-foraging = "aind_behavior_dynamic_foraging.cli:main"
 [tool.ruff]
 line-length = 120
 target-version = 'py311'
+extend-exclude = ['src/aind_behavior_dynamic_foraging/protocol.py']
 
 [tool.ruff.lint]
 extend-select = ['Q', 'RUF100', 'C90']
