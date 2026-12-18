@@ -36,3 +36,16 @@ types:
     required: [WaitedS]
 
   NotRunning: {}
+
+  ExperimentState:
+    properties:
+      Running: {type: boolean, description: Whether the experiment is running}
+      HarpTimestamp: {type: number, description: Harp time in seconds}
+    required: [Running, HarpTimestamp]
+    description: The experiment state and when it changed
+
+channels:
+  ExperimentState:
+    payload: ExperimentState
+    retain_last: true
+    description: Published each time the experiment starts or stops

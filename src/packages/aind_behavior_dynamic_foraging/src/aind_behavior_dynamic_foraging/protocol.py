@@ -49,6 +49,19 @@ types:
     required: [WaitedS]
 
   NotRunning: {}
+
+  ExperimentState:
+    properties:
+      Running: {type: boolean, description: Whether the experiment is running}
+      HarpTimestamp: {type: number, description: Harp time in seconds}
+    required: [Running, HarpTimestamp]
+    description: The experiment state and when it changed
+
+channels:
+  ExperimentState:
+    payload: ExperimentState
+    retain_last: true
+    description: Published each time the experiment starts or stops
 """
 """The spec this module was generated from."""
 
@@ -81,8 +94,15 @@ class NotRunning(Model):
     pass
 
 
+class ExperimentState(Model):
+    """The experiment state and when it changed"""
+    running: bool = Field(description='Whether the experiment is running')
+    harp_timestamp: float = Field(description='Harp time in seconds')
+
+
 class DynamicForagingProtocol(BaseProtocol, spec=SPEC):
     """Start and stop the dynamic foraging session, the same as the START and STOP buttons of the workflow."""
 
     start: Rpc[StartRequest, StartReply] = rpc(errors=[AlreadyRunning, StartTimedOut], description='Start the session; replies once the experiment is running')
     stop: Rpc[StopRequest, StopReply] = rpc(errors=[NotRunning], description='Stop the session')
+    experiment_state: Channel[ExperimentState] = channel(retain_last=True, description='Published each time the experiment starts or stops')

@@ -57,6 +57,8 @@ It listens on all interfaces (`zmq://*`): port 5620 for requests and 5621 for ev
 The generated Python client is `aind_behavior_dynamic_foraging.protocol.DynamicForagingProtocol`.
 The Python client needs the `protocol` extra: `pip install aind-behavior-dynamic-foraging[protocol]`.
 
+The `ExperimentState` channel publishes `Running` and `HarpTimestamp` (Harp time in seconds) each time the experiment starts or stops, and a client that subscribes late receives the last value.
+
 ## [> ] CLI tools
 
 ### Task CLI

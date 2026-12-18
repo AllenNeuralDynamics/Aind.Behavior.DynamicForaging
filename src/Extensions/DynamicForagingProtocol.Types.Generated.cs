@@ -339,6 +339,96 @@ namespace AindDynamicForagingDataSchema.Protocol
 
 
     /// <summary>
+    /// The experiment state and when it changed
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.ComponentModel.DescriptionAttribute("The experiment state and when it changed")]
+    [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
+    [Bonsai.CombinatorAttribute(MethodName="Generate")]
+    public partial class ExperimentState
+    {
+    
+        private bool _running;
+    
+        private double _harpTimestamp;
+    
+        public ExperimentState()
+        {
+        }
+    
+        protected ExperimentState(ExperimentState other)
+        {
+            _running = other._running;
+            _harpTimestamp = other._harpTimestamp;
+        }
+    
+        /// <summary>
+        /// Whether the experiment is running
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("Running", Required=Newtonsoft.Json.Required.Always)]
+        [System.ComponentModel.DescriptionAttribute("Whether the experiment is running")]
+        public bool Running
+        {
+            get
+            {
+                return _running;
+            }
+            set
+            {
+                _running = value;
+            }
+        }
+    
+        /// <summary>
+        /// Harp time in seconds
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("HarpTimestamp", Required=Newtonsoft.Json.Required.Always)]
+        [System.ComponentModel.DescriptionAttribute("Harp time in seconds")]
+        public double HarpTimestamp
+        {
+            get
+            {
+                return _harpTimestamp;
+            }
+            set
+            {
+                _harpTimestamp = value;
+            }
+        }
+    
+        public System.IObservable<ExperimentState> Generate()
+        {
+            return System.Reactive.Linq.Observable.Defer(() => System.Reactive.Linq.Observable.Return(new ExperimentState(this)));
+        }
+    
+        public System.IObservable<ExperimentState> Generate<TSource>(System.IObservable<TSource> source)
+        {
+            return System.Reactive.Linq.Observable.Select(source, _ => new ExperimentState(this));
+        }
+    
+        protected virtual bool PrintMembers(System.Text.StringBuilder stringBuilder)
+        {
+            stringBuilder.Append("Running = " + _running + ", ");
+            stringBuilder.Append("HarpTimestamp = " + _harpTimestamp);
+            return true;
+        }
+    
+        public override string ToString()
+        {
+            System.Text.StringBuilder stringBuilder = new System.Text.StringBuilder();
+            stringBuilder.Append(GetType().Name);
+            stringBuilder.Append(" { ");
+            if (PrintMembers(stringBuilder))
+            {
+                stringBuilder.Append(" ");
+            }
+            stringBuilder.Append("}");
+            return stringBuilder.ToString();
+        }
+    }
+
+
+    /// <summary>
     /// Serializes a sequence of data model objects into JSON strings.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
@@ -390,6 +480,11 @@ namespace AindDynamicForagingDataSchema.Protocol
         {
             return Process<NotRunning>(source);
         }
+
+        public System.IObservable<string> Process(System.IObservable<ExperimentState> source)
+        {
+            return Process<ExperimentState>(source);
+        }
     }
 
 
@@ -407,6 +502,7 @@ namespace AindDynamicForagingDataSchema.Protocol
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<AlreadyRunning>))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<StartTimedOut>))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<NotRunning>))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<ExperimentState>))]
     public partial class DeserializeFromJson : Bonsai.Expressions.SingleArgumentExpressionBuilder
     {
     

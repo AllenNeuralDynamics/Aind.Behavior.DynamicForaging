@@ -6,7 +6,7 @@
                  xmlns:p1="clr-namespace:AindDynamicForagingDataSchema.Protocol;assembly=Extensions"
                  xmlns:p2="clr-namespace:Bonsai.Sprig;assembly=Bonsai.Sprig"
                  xmlns="https://bonsai-rx.org/2018/workflow">
-  <Description>Serves the DynamicForaging sprig protocol: Start and Stop do what the START and STOP buttons do. Start waits up to StartTimeout for the experiment to start.</Description>
+  <Description>Serves the DynamicForaging sprig protocol: Start and Stop do what the START and STOP buttons do. Start waits up to StartTimeout for the experiment to start. The ExperimentState channel publishes the state and Harp time each time ExperimentState changes.</Description>
   <Workflow>
     <Nodes>
       <Expression xsi:type="ExternalizedMapping">
@@ -282,6 +282,33 @@
           </Edges>
         </Workflow>
       </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>ExperimentState</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>HarpTimestampSource</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:WithLatestFrom" />
+      </Expression>
+      <Expression xsi:type="InputMapping">
+        <PropertyMappings>
+          <Property Name="Running" Selector="Item1" />
+          <Property Name="HarpTimestamp" Selector="Item2" />
+        </PropertyMappings>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ExperimentState">
+          <p1:Running>false</p1:Running>
+          <p1:HarpTimestamp>0</p1:HarpTimestamp>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>DynamicForagingProtocol</Name>
+      </Expression>
+      <Expression xsi:type="p1:Publish">
+        <p1:Channel>ExperimentState</p1:Channel>
+      </Expression>
     </Nodes>
     <Edges>
       <Edge From="0" To="1" Label="Source1" />
@@ -293,6 +320,12 @@
       <Edge From="9" To="10" Label="Source1" />
       <Edge From="10" To="12" Label="Source1" />
       <Edge From="11" To="12" Label="Source2" />
+      <Edge From="13" To="15" Label="Source1" />
+      <Edge From="14" To="15" Label="Source2" />
+      <Edge From="15" To="16" Label="Source1" />
+      <Edge From="16" To="17" Label="Source1" />
+      <Edge From="17" To="19" Label="Source1" />
+      <Edge From="18" To="19" Label="Source2" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>

@@ -21,7 +21,7 @@ namespace AindDynamicForagingDataSchema.Protocol
         public static readonly EndpointDefaults Endpoints = new EndpointDefaults(5620, 5621, 5622);
 
         /// <summary>The normalized manifest, as describe returns it.</summary>
-        public const string ManifestJson = @"{""sprig"": 1, ""protocol"": ""DynamicForaging"", ""version"": ""0.1.0"", ""description"": ""Start and stop the dynamic foraging session, the same as the START and STOP buttons of the workflow."", ""endpoints"": {""zmq"": {""rpc"": 5620, ""events"": 5621}, ""http"": {""port"": 5622}}, ""operations"": {""Start"": {""request"": ""StartRequest"", ""reply"": ""StartReply"", ""errors"": [""AlreadyRunning"", ""StartTimedOut""], ""description"": ""Start the session; replies once the experiment is running""}, ""Stop"": {""request"": ""StopRequest"", ""reply"": ""StopReply"", ""errors"": [""NotRunning""], ""description"": ""Stop the session""}}, ""channels"": {""Heartbeat"": {""payload"": ""Heartbeat"", ""direction"": ""server_to_client"", ""retain_last"": true, ""description"": ""Health code and message, re-sent every heartbeat period""}, ""Lifecycle"": {""payload"": ""Lifecycle"", ""direction"": ""server_to_client"", ""retain_last"": true, ""description"": ""Server started or stopping; clients add 'lost' when heartbeats stop""}}, ""types"": {""Empty"": {""type"": ""object"", ""description"": ""No parameters or no result."", ""properties"": {}}, ""HeartbeatCode"": {""type"": ""integer"", ""enum"": [0, 1, 2, 3], ""x-enumNames"": [""Ok"", ""Warning"", ""Error"", ""Critical""]}, ""Heartbeat"": {""type"": ""object"", ""properties"": {""Code"": {""$ref"": ""#/$defs/HeartbeatCode"", ""default"": 0}, ""Message"": {""type"": ""string"", ""default"": """"}}}, ""LifecycleState"": {""type"": ""string"", ""enum"": [""started"", ""stopping"", ""lost""]}, ""Lifecycle"": {""type"": ""object"", ""properties"": {""State"": {""$ref"": ""#/$defs/LifecycleState""}, ""Instance"": {""type"": ""string"", ""description"": ""Unique per server run; a new value means the server restarted""}, ""HeartbeatPeriodS"": {""type"": ""number"", ""description"": ""How often the server sends a heartbeat; 0 for never""}}, ""required"": [""State"", ""Instance"", ""HeartbeatPeriodS""]}, ""StartRequest"": {""type"": ""object"", ""properties"": {}}, ""StartReply"": {""type"": ""object"", ""properties"": {}}, ""StopRequest"": {""type"": ""object"", ""properties"": {}}, ""StopReply"": {""type"": ""object"", ""properties"": {}}, ""AlreadyRunning"": {""type"": ""object"", ""properties"": {}}, ""StartTimedOut"": {""type"": ""object"", ""properties"": {""WaitedS"": {""type"": ""number"", ""description"": ""Seconds waited for the experiment to start""}}, ""required"": [""WaitedS""]}, ""NotRunning"": {""type"": ""object"", ""properties"": {}}}, ""bound"": {}}";
+        public const string ManifestJson = @"{""sprig"": 1, ""protocol"": ""DynamicForaging"", ""version"": ""0.1.0"", ""description"": ""Start and stop the dynamic foraging session, the same as the START and STOP buttons of the workflow."", ""endpoints"": {""zmq"": {""rpc"": 5620, ""events"": 5621}, ""http"": {""port"": 5622}}, ""operations"": {""Start"": {""request"": ""StartRequest"", ""reply"": ""StartReply"", ""errors"": [""AlreadyRunning"", ""StartTimedOut""], ""description"": ""Start the session; replies once the experiment is running""}, ""Stop"": {""request"": ""StopRequest"", ""reply"": ""StopReply"", ""errors"": [""NotRunning""], ""description"": ""Stop the session""}}, ""channels"": {""Heartbeat"": {""payload"": ""Heartbeat"", ""direction"": ""server_to_client"", ""retain_last"": true, ""description"": ""Health code and message, re-sent every heartbeat period""}, ""Lifecycle"": {""payload"": ""Lifecycle"", ""direction"": ""server_to_client"", ""retain_last"": true, ""description"": ""Server started or stopping; clients add 'lost' when heartbeats stop""}, ""ExperimentState"": {""payload"": ""ExperimentState"", ""direction"": ""server_to_client"", ""retain_last"": true, ""description"": ""Published each time the experiment starts or stops""}}, ""types"": {""Empty"": {""type"": ""object"", ""description"": ""No parameters or no result."", ""properties"": {}}, ""HeartbeatCode"": {""type"": ""integer"", ""enum"": [0, 1, 2, 3], ""x-enumNames"": [""Ok"", ""Warning"", ""Error"", ""Critical""]}, ""Heartbeat"": {""type"": ""object"", ""properties"": {""Code"": {""$ref"": ""#/$defs/HeartbeatCode"", ""default"": 0}, ""Message"": {""type"": ""string"", ""default"": """"}}}, ""LifecycleState"": {""type"": ""string"", ""enum"": [""started"", ""stopping"", ""lost""]}, ""Lifecycle"": {""type"": ""object"", ""properties"": {""State"": {""$ref"": ""#/$defs/LifecycleState""}, ""Instance"": {""type"": ""string"", ""description"": ""Unique per server run; a new value means the server restarted""}, ""HeartbeatPeriodS"": {""type"": ""number"", ""description"": ""How often the server sends a heartbeat; 0 for never""}}, ""required"": [""State"", ""Instance"", ""HeartbeatPeriodS""]}, ""StartRequest"": {""type"": ""object"", ""properties"": {}}, ""StartReply"": {""type"": ""object"", ""properties"": {}}, ""StopRequest"": {""type"": ""object"", ""properties"": {}}, ""StopReply"": {""type"": ""object"", ""properties"": {}}, ""AlreadyRunning"": {""type"": ""object"", ""properties"": {}}, ""StartTimedOut"": {""type"": ""object"", ""properties"": {""WaitedS"": {""type"": ""number"", ""description"": ""Seconds waited for the experiment to start""}}, ""required"": [""WaitedS""]}, ""NotRunning"": {""type"": ""object"", ""properties"": {}}, ""ExperimentState"": {""type"": ""object"", ""properties"": {""Running"": {""type"": ""boolean"", ""description"": ""Whether the experiment is running""}, ""HarpTimestamp"": {""type"": ""number"", ""description"": ""Harp time in seconds""}}, ""required"": [""Running"", ""HarpTimestamp""], ""description"": ""The experiment state and when it changed""}}, ""bound"": {}}";
 
         /// <summary>The spec this code was generated from; recordings carry a copy.</summary>
         public const string SpecYaml = @"sprig: 1
@@ -62,6 +62,19 @@ types:
     required: [WaitedS]
 
   NotRunning: {}
+
+  ExperimentState:
+    properties:
+      Running: {type: boolean, description: Whether the experiment is running}
+      HarpTimestamp: {type: number, description: Harp time in seconds}
+    required: [Running, HarpTimestamp]
+    description: The experiment state and when it changed
+
+channels:
+  ExperimentState:
+    payload: ExperimentState
+    retain_last: true
+    description: Published each time the experiment starts or stops
 ";
 
         public static readonly ProtocolInfo Instance = new ProtocolInfo(Name, Version, ManifestJson, SpecYaml,
@@ -75,6 +88,7 @@ types:
             {
                 new ChannelInfo("Heartbeat", "Heartbeat", typeof(global::Sprig.Heartbeat), true, true),
                 new ChannelInfo("Lifecycle", "Lifecycle", typeof(global::Sprig.Lifecycle), true, true),
+                new ChannelInfo("ExperimentState", "ExperimentState", typeof(ExperimentState), true, true),
             });
     }
 
@@ -91,6 +105,7 @@ types:
     {
         Heartbeat,
         Lifecycle,
+        ExperimentState,
     }
 
     /// <summary>The DynamicForaging operations and channels Subscribe can select, plus empty for every message.</summary>
@@ -227,6 +242,8 @@ types:
     partial class StartTimedOut { }
     [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
     partial class NotRunning { }
+    [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
+    partial class ExperimentState { }
     // So do sgen's JSON nodes.
     [WorkflowElementIcon(typeof(global::Bonsai.Sprig.Reply), "Bonsai.Sprig")]
     partial class SerializeToJson { }
