@@ -41,7 +41,6 @@ docs = [
 [tool.ruff]
 line-length = 120
 target-version = 'py311'
-extend-exclude = ['src/packages/aind_behavior_dynamic_foraging/src/aind_behavior_dynamic_foraging/protocol.py']
 
 [tool.ruff.lint]
 extend-select = ['Q', 'RUF100', 'C90']

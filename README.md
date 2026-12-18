@@ -53,7 +53,7 @@ However, for a better experiment management user experience, it is recommended t
 ### Starting and stopping over sprig
 
 The workflow also serves `Start` and `Stop` over the [sprig](https://github.com/bruno-f-cruz/sprig) protocol, doing what the `START` and `STOP` buttons do.
-It listens on `zmq://localhost`, ports 5620 (requests) and 5621 (events).
+It listens on all interfaces (`zmq://*`): port 5620 for requests and 5621 for events, so a local client connects to `zmq://localhost`.
 The generated Python client is `aind_behavior_dynamic_foraging.protocol.DynamicForagingProtocol`.
 The Python client needs the `protocol` extra: `pip install aind-behavior-dynamic-foraging[protocol]`.
 
