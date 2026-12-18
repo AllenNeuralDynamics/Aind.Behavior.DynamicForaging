@@ -339,10 +339,10 @@ namespace AindDynamicForagingDataSchema.Protocol
 
 
     /// <summary>
-    /// The experiment state and when it changed
+    /// The experiment state and the last Harp time seen when it changed
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
-    [System.ComponentModel.DescriptionAttribute("The experiment state and when it changed")]
+    [System.ComponentModel.DescriptionAttribute("The experiment state and the last Harp time seen when it changed")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
     public partial class ExperimentState

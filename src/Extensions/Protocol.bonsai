@@ -6,7 +6,7 @@
                  xmlns:p1="clr-namespace:AindDynamicForagingDataSchema.Protocol;assembly=Extensions"
                  xmlns:p2="clr-namespace:Bonsai.Sprig;assembly=Bonsai.Sprig"
                  xmlns="https://bonsai-rx.org/2018/workflow">
-  <Description>Serves the DynamicForaging sprig protocol: Start and Stop do what the START and STOP buttons do. Start waits up to StartTimeout for the experiment to start. The ExperimentState channel publishes the state and Harp time each time ExperimentState changes.</Description>
+  <Description>Serves the DynamicForaging sprig protocol: Start and Stop do what the START and STOP buttons do. Start waits up to StartTimeout for the experiment to start. The ExperimentState channel publishes the state and Harp time each time ExperimentState changes, starting with the state once Harp time is available.</Description>
   <Workflow>
     <Nodes>
       <Expression xsi:type="ExternalizedMapping">
@@ -289,6 +289,12 @@
         <Name>HarpTimestampSource</Name>
       </Expression>
       <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:SubscribeWhen" />
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>HarpTimestampSource</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
         <Combinator xsi:type="rx:WithLatestFrom" />
       </Expression>
       <Expression xsi:type="InputMapping">
@@ -322,10 +328,12 @@
       <Edge From="11" To="12" Label="Source2" />
       <Edge From="13" To="15" Label="Source1" />
       <Edge From="14" To="15" Label="Source2" />
-      <Edge From="15" To="16" Label="Source1" />
-      <Edge From="16" To="17" Label="Source1" />
-      <Edge From="17" To="19" Label="Source1" />
-      <Edge From="18" To="19" Label="Source2" />
+      <Edge From="15" To="17" Label="Source1" />
+      <Edge From="16" To="17" Label="Source2" />
+      <Edge From="17" To="18" Label="Source1" />
+      <Edge From="18" To="19" Label="Source1" />
+      <Edge From="19" To="21" Label="Source1" />
+      <Edge From="20" To="21" Label="Source2" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>

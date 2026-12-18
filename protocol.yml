@@ -1,7 +1,7 @@
 sprig: 1
 protocol: DynamicForaging
 version: 0.1.0
-description: Start and stop the dynamic foraging session, the same as the START and STOP buttons of the workflow.
+description: Start and stop the dynamic foraging session, the same as the START and STOP buttons of the workflow, and publish the experiment state.
 
 endpoints:
   zmq: {rpc: 5620, events: 5621}
@@ -42,7 +42,7 @@ types:
       Running: {type: boolean, description: Whether the experiment is running}
       HarpTimestamp: {type: number, description: Harp time in seconds}
     required: [Running, HarpTimestamp]
-    description: The experiment state and when it changed
+    description: The experiment state and the last Harp time seen when it changed
 
 channels:
   ExperimentState:

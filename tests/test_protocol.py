@@ -25,6 +25,7 @@ class ProtocolTests(unittest.TestCase):
 
         self.assertTrue(hasattr(DynamicForagingProtocol, "start"))
         self.assertTrue(hasattr(DynamicForagingProtocol, "stop"))
+        self.assertTrue(hasattr(DynamicForagingProtocol, "experiment_state"))
 
     def test_experiment_state_payload_round_trips(self):
         from aind_behavior_dynamic_foraging.protocol import ExperimentState
