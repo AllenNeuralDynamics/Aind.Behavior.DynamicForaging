@@ -33,6 +33,7 @@ Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.DynamicForagin
 
 [project.optional-dependencies]
 data = ["contraqctor>=0.6.0"]
+protocol = ["sprigpy>=0.2.0"]
 
 [project.scripts]
 dynamic-foraging = "aind_behavior_dynamic_foraging.cli:main"

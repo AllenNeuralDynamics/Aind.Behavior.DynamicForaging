@@ -1,0 +1,7 @@
+# Generated protocol code: `uv run dynamic-foraging regenerate` (CI checks that nothing changes).
+
+[[protocol]]
+spec = "protocol.yml"
+python = "src/packages/aind_behavior_dynamic_foraging/src/aind_behavior_dynamic_foraging/protocol.py"
+bonsai = "src/Extensions"
+namespace = "AindDynamicForagingDataSchema.Protocol"

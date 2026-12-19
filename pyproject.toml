@@ -23,7 +23,7 @@ dev = [
     "codespell",
     "pytest",
     "pytest-cov",
-    "aind-behavior-dynamic-foraging[data]",
+    "aind-behavior-dynamic-foraging[data,protocol]",
     "aind-behavior-dynamic-foraging-metadata-mapper",
 ]
 
