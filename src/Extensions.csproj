@@ -21,6 +21,6 @@
     <PackageReference Include="Bonsai.ImPlot" Version="0.2.0" />
     <PackageReference Include="Bonsai.Harp" Version="3.6.1" />
     <PackageReference Include="Bonsai.ImGui.Visualizers" Version="0.2.0" />
-    <PackageReference Include="BFC.Bonsai.Sprig" Version="0.1.0" />
+    <PackageReference Include="BFC.Bonsai.Sprig" Version="0.2.0" />
   </ItemGroup>
 </Project>

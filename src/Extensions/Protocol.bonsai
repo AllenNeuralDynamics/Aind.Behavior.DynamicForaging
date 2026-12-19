@@ -180,6 +180,7 @@
             <Edge From="21" To="22" Label="Source1" />
           </Edges>
         </Workflow>
+        <p2:Sequential>true</p2:Sequential>
       </Expression>
       <Expression xsi:type="SubscribeSubject">
         <Name>DynamicForagingProtocol</Name>
@@ -281,6 +282,7 @@
             <Edge From="11" To="12" Label="Source1" />
           </Edges>
         </Workflow>
+        <p2:Sequential>true</p2:Sequential>
       </Expression>
       <Expression xsi:type="SubscribeSubject">
         <Name>ExperimentState</Name>
