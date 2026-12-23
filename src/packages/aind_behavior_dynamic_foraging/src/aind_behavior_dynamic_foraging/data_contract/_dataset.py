@@ -69,25 +69,33 @@ class SoftwareEventStreams(Collection):
             description="An event emitted whenever an annotation is made during the session.",
         )
     )
-    right_manual_auto_reward = SoftwareEvents(
-        "RightManualAutoReward.json",
-        name="RightManualAutoReward",
-        description="An event emitted when the manual right auto reward is triggered. This manual reward is aligned with go cue.",
+    right_manual_auto_reward = optional(
+        SoftwareEvents(
+            "RightManualAutoReward.json",
+            name="RightManualAutoReward",
+            description="An event emitted when the manual right auto reward is triggered. This manual reward is aligned with go cue.",
+        )
     )
-    right_manual_water = SoftwareEvents(
-        "RightManualWater.json",
-        name="RightManualWater",
-        description="An event emitted when the right manual water is triggered.",
+    right_manual_water = optional(
+        SoftwareEvents(
+            "RightManualWater.json",
+            name="RightManualWater",
+            description="An event emitted when the right manual water is triggered.",
+        )
     )
-    left_manual_water = SoftwareEvents(
-        "LeftManualWater.json",
-        name="LeftManualWater",
-        description="An event emitted when the left manual water is triggered.",
+    left_manual_water = optional(
+        SoftwareEvents(
+            "LeftManualWater.json",
+            name="LeftManualWater",
+            description="An event emitted when the left manual water is triggered.",
+        )
     )
-    give_manual_water_right = SoftwareEvents(
-        "GiveManualWaterRight.json",
-        name="GiveManualWaterRight",
-        description="An event emitted when manual water is given through visualizer. The value corresponds to whether water was delivered on the Right (True) or Left (False)",
+    give_manual_water_right = optional(
+        SoftwareEvents(
+            "GiveManualWaterRight.json",
+            name="GiveManualWaterRight",
+            description="An event emitted when manual water is given through visualizer. The value corresponds to whether water was delivered on the Right (True) or Left (False)",
+        )
     )
     trial_generator_spec = SoftwareEvents(
         "TrialGeneratorSpec.json",
