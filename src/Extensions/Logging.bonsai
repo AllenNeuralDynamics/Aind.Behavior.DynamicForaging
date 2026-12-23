@@ -264,7 +264,7 @@
                           <Name>HarpEnvironmentSensorEvents</Name>
                         </Expression>
                         <Expression xsi:type="Combinator">
-                          <Combinator xsi:type="p5:GetMetadata" />
+                          <Combinator xsi:type="p5:GetDeviceMetadata" />
                         </Expression>
                         <Expression xsi:type="PropertyMapping">
                           <PropertyMappings>
@@ -647,7 +647,7 @@
                           </PropertyMappings>
                         </Expression>
                         <Expression xsi:type="Combinator">
-                          <Combinator xsi:type="p5:GetMetadata" />
+                          <Combinator xsi:type="p5:GetDeviceMetadata" />
                         </Expression>
                         <Expression xsi:type="PropertyMapping">
                           <PropertyMappings>
@@ -1283,7 +1283,7 @@
                             <Property Name="FrameRate" Selector="FrameRate" />
                           </PropertyMappings>
                         </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:LogSpinnakerFfmpeg.bonsai">
+                        <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Video:LogSpinnakerFfmpeg.bonsai">
                           <Modality>BehaviorVideos</Modality>
                           <LogName>FaceCamera</LogName>
                           <VideoExtension>mp4</VideoExtension>
@@ -1448,7 +1448,7 @@
                             <Property Name="FourCC" Selector="FourCC" />
                           </PropertyMappings>
                         </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:LogSpinnakerOpenCv.bonsai">
+                        <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Video:LogSpinnakerOpenCv.bonsai">
                           <Modality>BehaviorVideos</Modality>
                           <LogName>FaceCamera</LogName>
                           <VideoExtension>mp4</VideoExtension>

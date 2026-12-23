@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Windows.Forms;
-using AllenNeuralDynamics.Core.Design;
+using Bonsai.ImGui.Design;
 using AindDynamicForagingDataSchema;
 
 public class TrialOutcomeVisualizer : BufferedVisualizer
