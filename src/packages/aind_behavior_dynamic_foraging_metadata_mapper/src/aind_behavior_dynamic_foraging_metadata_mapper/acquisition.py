@@ -11,8 +11,6 @@ from aind_behavior_curriculum import TrainerState
 from aind_behavior_dynamic_foraging import __semver__
 from aind_behavior_dynamic_foraging.data_contract import dataset as df_foraging_dataset
 from aind_behavior_dynamic_foraging.data_contract.utils import calculate_consumed_water
-from aind_behavior_dynamic_foraging.rig import AindDynamicForagingRig
-from aind_behavior_dynamic_foraging.task_logic import AindDynamicForagingTaskLogic
 from aind_behavior_services.rig import Device as AbsDevice
 from aind_behavior_services.rig import cameras as abs_camera
 from aind_behavior_services.session import Session
@@ -112,11 +110,10 @@ class AindAcquisitionDataMapper(AindDataSchemaSessionDataMapper):
                 computing metrics.
         """
         dataset = df_foraging_dataset(self.data_path)
-        input_schemas = dataset["Behavior"]["InputSchemas"]
-        session_model = Session.model_validate(input_schemas["Session"].data)
-        rig_model = AindDynamicForagingRig.model_validate(input_schemas["Rig"].data)
-        task_logic_model = AindDynamicForagingTaskLogic.model_validate(input_schemas["TaskLogic"].data)
-        trainer_state = TrainerState.model_validate(dataset["Behavior"]["TrainerState"].data)
+        session_model = dataset.metadata.session.data
+        rig_model = dataset.metadata.rig.data
+        task_logic_model = dataset.metadata.task.data
+        trainer_state = dataset.behavior.trainer_state.data
 
         if self.session_end_time is None:
             logger.warning("Session end time is not set. Using current time as end time.")
@@ -156,8 +153,8 @@ class AindAcquisitionDataMapper(AindDataSchemaSessionDataMapper):
         ]
 
         # populate behavior epoch
-        metrics = dataset["Behavior"]["Metrics"].data
-        trial_outcomes = dataset["Behavior"]["SoftwareEvents"]["TrialOutcome"].data["data"].iloc
+        metrics = dataset.behavior.metrics.data
+        trial_outcomes = dataset.behavior.software_events.trial_outcome.data["data"].iloc
         rewarded = sum(to["is_rewarded"] or (to["trial"]["is_auto_reward_right"] is not None) for to in trial_outcomes)
         finished = sum(to["is_right_choice"] is not None for to in trial_outcomes)
         water = calculate_consumed_water(self.data_path)

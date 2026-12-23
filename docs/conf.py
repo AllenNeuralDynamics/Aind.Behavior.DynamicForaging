@@ -87,9 +87,10 @@ def export_model_diagram(model: BaseModel, root: str = _static_path) -> None:
 # -- Dataset rendering
 
 with open(f"{_static_path}/dataset.html", "w", encoding="utf-8") as f:
-    from aind_behavior_dynamic_foraging.data_contract import render_dataset
+    from aind_behavior_dynamic_foraging.data_contract import versions
+    from contraqctor.contract.render import to_html
 
-    f.write(render_dataset(version=release))
+    f.write(to_html(versions.describe(versions.latest.version)))
 
 
 def setup(app):

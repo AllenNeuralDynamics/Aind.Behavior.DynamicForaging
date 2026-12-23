@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 
 from aind_behavior_dynamic_foraging.data_contract import dataset as df_dataset
-from aind_behavior_dynamic_foraging.rig import AindDynamicForagingRig
 
 
 def _calculate_side_volume_ml(
@@ -62,17 +61,18 @@ def calculate_consumed_water(session_path: str | os.PathLike[str]) -> float:
         float: Total water delivered in mL for the session.
     """
 
-    dataset = df_dataset(Path(session_path))["Behavior"]
+    dataset = df_dataset(Path(session_path))
+    behavior = dataset.behavior
 
-    rig = AindDynamicForagingRig.model_validate(dataset["InputSchemas"]["Rig"].data)
+    rig = dataset.metadata.rig.data
     left_calibration = rig.calibration.water_valve_left
     right_calibration = rig.calibration.water_valve_right
 
-    left_set_open_time_ms = dataset["HarpBehavior"]["PulseSupplyPort0"].load().data
-    right_set_open_time_ms = dataset["HarpBehavior"]["PulseSupplyPort1"].load().data
-    output_set = dataset["HarpBehavior"]["OutputSet"]
+    left_set_open_time_ms = behavior.harp_behavior.pulse_supply_port0.data
+    right_set_open_time_ms = behavior.harp_behavior.pulse_supply_port1.data
+    output_set = behavior.harp_behavior.output_set
     output_set.demux_bit_masks = True
-    output_set_stream = output_set.load().data
+    output_set_stream = output_set.data
     writes = output_set_stream[output_set_stream["message_type"] == "Write"]
 
     left_ml = _calculate_side_volume_ml(

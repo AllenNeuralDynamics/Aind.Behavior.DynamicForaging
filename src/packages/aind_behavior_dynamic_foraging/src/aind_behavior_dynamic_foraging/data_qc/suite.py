@@ -1,19 +1,17 @@
-import typing as t
-
 import pandas as pd
 from contraqctor import contract, qc
 from contraqctor.contract.harp import HarpDevice
 
-from ..rig import AindDynamicForagingRig
+from ..data_contract._dataset import DynamicForagingDataset
 
 
 class DynamicForagingQcSuite(qc.Suite):
-    def __init__(self, dataset: contract.Dataset):
+    def __init__(self, dataset: DynamicForagingDataset):
         self.dataset = dataset
 
     def test_end_session_exists(self):
         """Check that the session has an end event."""
-        end_session = self.dataset["Behavior"]["SoftwareEvents"]["EndSession"]
+        end_session = self.dataset.behavior.software_events.end_session
         if not end_session.has_data:
             return self.fail_test(
                 None, "EndSession event does not exist. Session may be corrupted or not ended properly."
@@ -26,14 +24,15 @@ class DynamicForagingQcSuite(qc.Suite):
             return self.pass_test(None, "EndSession event exists with data.")
 
 
-def make_qc_runner(dataset: contract.Dataset) -> qc.Runner:
+def make_qc_runner(dataset: DynamicForagingDataset) -> qc.Runner:
     _runner = qc.Runner()
     dataset.load_all(strict=False)
     exclude: list[contract.DataStream] = []
-    rig: AindDynamicForagingRig = dataset["Behavior"]["InputSchemas"]["Rig"].data
+    behavior = dataset.behavior
+    rig = dataset.metadata.rig.data
 
     # Exclude commands to Harp boards as these are tested separately
-    for cmd in dataset["Behavior"]["HarpCommands"]:
+    for cmd in behavior.harp_commands:
         if cmd.has_error:
             continue
         for stream in cmd:
@@ -55,18 +54,17 @@ def make_qc_runner(dataset: contract.Dataset) -> qc.Runner:
         exclude_streams.append("HarpLickometerLeft")
 
     # Add Harp tests for ALL Harp devices in the dataset
-    for stream in (_r := dataset["Behavior"]):
+    for stream in behavior:
         if isinstance(stream, HarpDevice) and stream.name not in exclude_streams:
-            commands = t.cast(HarpDevice, _r["HarpCommands"][stream.name])
-            _runner.add_suite(qc.harp.HarpDeviceTestSuite(stream, commands), stream.name)
+            _runner.add_suite(qc.harp.HarpDeviceTestSuite(stream, behavior.harp_commands[stream.name]), stream.name)
 
     # Add Harp Hub tests
     _runner.add_suite(
         qc.harp.HarpHubTestSuite(
-            dataset["Behavior"]["HarpClockGenerator"],
+            behavior.harp_clock_generator,
             [
                 harp_device
-                for harp_device in dataset["Behavior"]
+                for harp_device in behavior
                 if isinstance(harp_device, HarpDevice) and harp_device.name not in exclude_streams
             ],
         ),
@@ -74,7 +72,7 @@ def make_qc_runner(dataset: contract.Dataset) -> qc.Runner:
     )
 
     # Add camera qc
-    for camera in dataset["BehaviorVideos"]:
+    for camera in dataset.behavior_videos:
         _runner.add_suite(
             qc.camera.CameraTestSuite(camera, expected_fps=rig.triggered_camera_controller.frame_rate), camera.name
         )

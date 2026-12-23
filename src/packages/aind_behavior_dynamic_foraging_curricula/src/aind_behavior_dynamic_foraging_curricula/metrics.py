@@ -60,12 +60,12 @@ def metrics_from_dataset(
     """
 
     dataset = df_foraging_dataset(data_directory)
-    software_events = dataset["Behavior"]["SoftwareEvents"]
+    software_events = dataset.behavior.software_events
     software_events.load_all()
 
-    trial_generator_spec = software_events["TrialGeneratorSpec"].data["data"].iloc[-1]
+    trial_generator_spec = software_events.trial_generator_spec.data["data"].iloc[-1]
     is_baiting = trial_generator_spec.get("is_baiting", False)
-    trial_outcomes = software_events["TrialOutcome"].data["data"].iloc
+    trial_outcomes = software_events.trial_outcome.data["data"].iloc
     # exclude auto response and ignored trials
     filtered = [
         t for t in trial_outcomes if t["is_right_choice"] is not None and t["trial"]["is_auto_reward_right"] is None
@@ -80,7 +80,7 @@ def metrics_from_dataset(
     logger.debug(f"Calculated foraging efficiency as {foraging_efficiency}")
 
     try:
-        prev_metrics = DynamicForagingMetrics.model_validate(dataset["Behavior"]["PreviousMetrics"].data)
+        prev_metrics = DynamicForagingMetrics.model_validate(dataset.behavior.previous_metrics.data)
         prev_stage = prev_metrics.stage_name
     except FileNotFoundError:
         logger.info("No previous metrics found.")
@@ -90,7 +90,7 @@ def metrics_from_dataset(
     foraging_efficiency_per_session = [] if not prev_metrics else prev_metrics.foraging_efficiency_per_session
     unignored_trials_per_session = [] if not prev_metrics else prev_metrics.unignored_trials_per_session
     total_sessions = 0 if not prev_metrics else prev_metrics.total_sessions
-    stage_name = dataset["Behavior"]["TrainerState"].data.stage.name
+    stage_name = dataset.behavior.trainer_state.data.stage.name
     consecutive_sessions_at_current_stage = (
         0 if not prev_metrics or stage_name != prev_stage else prev_metrics.consecutive_sessions_at_current_stage
     )
