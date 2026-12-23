@@ -82,10 +82,10 @@
             <Expression xsi:type="SubscribeSubject">
               <Name>CurrentMetadata</Name>
             </Expression>
-            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:FilterNotNull.bonsai" />
             <Expression xsi:type="MemberSelector">
               <Selector>Item2.StageName</Selector>
             </Expression>
+            <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:FilterNotNull.bonsai" />
             <Expression xsi:type="PropertyMapping">
               <PropertyMappings>
                 <Property Name="Text" />
@@ -93,7 +93,7 @@
             </Expression>
             <Expression xsi:type="imgui:TextBuilder">
               <imgui:Visible>true</imgui:Visible>
-              <imgui:Text>Task6</imgui:Text>
+              <imgui:Text>-</imgui:Text>
             </Expression>
             <Expression xsi:type="imgui:TableNextColumnBuilder">
               <imgui:Visible>true</imgui:Visible>
