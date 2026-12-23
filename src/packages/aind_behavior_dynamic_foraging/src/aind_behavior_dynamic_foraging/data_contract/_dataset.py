@@ -2,7 +2,7 @@ from pathlib import Path
 
 from aind_behavior_curriculum import Metrics, TrainerState
 from aind_behavior_services.session import Session
-from contraqctor.contract import Collection, Dataset
+from contraqctor.contract import Collection, Dataset, optional
 from contraqctor.contract.camera import Camera
 from contraqctor.contract.harp import (
     DeviceYmlByFile,
@@ -49,10 +49,12 @@ class SoftwareEventStreams(Collection):
         name="LeftManualAutoReward",
         description="An event emitted when the manual left auto reward is triggered. This manual reward is aligned with go cue.",
     )
-    annotations = SoftwareEvents(
-        "Annotations.json",
-        name="Annotations",
-        description="An event emitted whenever an annotation is made during the session.",
+    annotations = optional(
+        SoftwareEvents(
+            "Annotations.json",
+            name="Annotations",
+            description="An event emitted whenever an annotation is made during the session.",
+        )
     )
     right_manual_auto_reward = SoftwareEvents(
         "RightManualAutoReward.json",
