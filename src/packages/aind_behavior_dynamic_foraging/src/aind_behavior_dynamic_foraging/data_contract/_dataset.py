@@ -57,10 +57,12 @@ class SoftwareEventStreams(Collection):
         name="FinalManipulatorPosition",
         description="An event emitted when the final manipulator position is recorded.",
     )
-    left_manual_auto_reward = SoftwareEvents(
-        "LeftManualAutoReward.json",
-        name="LeftManualAutoReward",
-        description="An event emitted when the manual left auto reward is triggered. This manual reward is aligned with go cue.",
+    left_manual_auto_reward = optional(
+        SoftwareEvents(
+            "LeftManualAutoReward.json",
+            name="LeftManualAutoReward",
+            description="An event emitted when the manual left auto reward is triggered. This manual reward is aligned with go cue.",
+        )
     )
     annotations = optional(
         SoftwareEvents(
