@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WorkflowBuilder Version="2.9.0"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xmlns:p1="clr-namespace:AindDynamicForagingDataSchema;assembly=Extensions"
+                 xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
+                 xmlns:p5="clr-namespace:;assembly=Extensions"
+                 xmlns:prev="clr-namespace:AllenNeuralDynamics.DynamicForaging.Preview;assembly=Extensions"
+                 xmlns:man="clr-namespace:AllenNeuralDynamics.AindManipulator;assembly=AllenNeuralDynamics.AindManipulator"
+                 xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                 xmlns:rxs="clr-namespace:System.Reactive;assembly=System.Reactive.Core"
+                 xmlns="https://bonsai-rx.org/2018/workflow">
+  <Workflow>
+    <Nodes>
+      <Expression xsi:type="Annotation">
+        <Name>VisualizersPreview</Name>
+        <Text><![CDATA[Previews the visualizers without hardware. Extensions\Visualizers.bonsai is included unchanged, as main.bonsai does. Trials, licks, rewards and cameras come from a synthetic simulation (Extensions\PreviewSimulation.cs). Schemas are read from ..\local\; create them once with the scripts in examples (rig.py, session.py and task_logic.py). Start the workflow and the visualizer window opens on its own.]]></Text>
+      </Expression>
+      <Expression xsi:type="ExternalizedMapping">
+        <Property Name="TaskLogicPath" />
+        <Property Name="RigPath" />
+        <Property Name="SessionPath" />
+      </Expression>
+      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:ReadSchemas.bonsai">
+        <TaskLogicPath>..\local\AindDynamicForagingTaskLogic.json</TaskLogicPath>
+        <RigPath>..\local\AindDynamicForagingRig.json</RigPath>
+        <SessionPath>..\local\Session.json</SessionPath>
+      </Expression>
+      <Expression xsi:type="GroupWorkflow">
+        <Name>LoadSchemas</Name>
+        <Workflow>
+          <Nodes>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>RawSessionSchema</Name>
+            </Expression>
+            <Expression xsi:type="p1:DeserializeFromJson">
+              <p1:Type xsi:type="TypeMapping" TypeArguments="p1:Session" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Take">
+                <rx:Count>1</rx:Count>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="rx:AsyncSubject">
+              <Name>SessionSchema</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>RawRigSchema</Name>
+            </Expression>
+            <Expression xsi:type="p1:DeserializeFromJson">
+              <p1:Type xsi:type="TypeMapping" TypeArguments="p1:AindDynamicForagingRig" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Take">
+                <rx:Count>1</rx:Count>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="rx:AsyncSubject">
+              <Name>RigSchema</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>RawTaskLogicSchema</Name>
+            </Expression>
+            <Expression xsi:type="p1:DeserializeFromJson">
+              <p1:Type xsi:type="TypeMapping" TypeArguments="p1:AindDynamicForagingTaskLogic" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Take">
+                <rx:Count>1</rx:Count>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="rx:AsyncSubject">
+              <Name>TaskLogicSchema</Name>
+            </Expression>
+            <Expression xsi:type="MemberSelector">
+              <Selector>TaskParameters</Selector>
+            </Expression>
+            <Expression xsi:type="rx:AsyncSubject">
+              <Name>TaskLogicParameters</Name>
+            </Expression>
+          </Nodes>
+          <Edges>
+            <Edge From="0" To="1" Label="Source1" />
+            <Edge From="1" To="2" Label="Source1" />
+            <Edge From="2" To="3" Label="Source1" />
+            <Edge From="4" To="5" Label="Source1" />
+            <Edge From="5" To="6" Label="Source1" />
+            <Edge From="6" To="7" Label="Source1" />
+            <Edge From="8" To="9" Label="Source1" />
+            <Edge From="9" To="10" Label="Source1" />
+            <Edge From="10" To="11" Label="Source1" />
+            <Edge From="11" To="12" Label="Source1" />
+            <Edge From="12" To="13" Label="Source1" />
+          </Edges>
+        </Workflow>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="prev:CreatePreviewSimulation">
+          <prev:CameraWidth>720</prev:CameraWidth>
+          <prev:CameraHeight>540</prev:CameraHeight>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>HarpTimestamp</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>HarpTimestampSource</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>TrialIndex</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>TrialIndex</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Trials</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>GlobalTrial</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Outcomes</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>GlobalTrialOutcome</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Metrics</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>GlobalTrialMetrics</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>SoftwareEvents</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>SoftwareEvent</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>IsRightLick</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:PublishSubject">
+        <Name>IsRightLickEvent</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>IsRightReward</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>GiveRewardRight</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>PreviewSimulation</Name>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>TriggeredCameras</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Merge" />
+      </Expression>
+      <Expression xsi:type="rx:ReplaySubject">
+        <Name>TriggeredCamerasStream</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p5:CreateAutoWaterState">
+          <p5:Value xsi:nil="true" />
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Take">
+          <rx:Count>1</rx:Count>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>GlobalAutoWaterState</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="BooleanProperty">
+          <Value>false</Value>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Take">
+          <rx:Count>1</rx:Count>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>IsRetracted</Name>
+      </Expression>
+      <Expression xsi:type="rx:PublishSubject" TypeArguments="man:ManipulatorPosition">
+        <rx:Name>MoveBy</rx:Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>MoveBy</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="prev:PreviewManipulator" />
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>ManipulatorPosition</Name>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="rxs:Unit">
+        <rx:Name>StartExperiment</rx:Name>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="rxs:Unit">
+        <rx:Name>EndExperiment</rx:Name>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="rxs:Unit">
+        <rx:Name>StartExperimentShortcut</rx:Name>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="rxs:Unit">
+        <rx:Name>GoToInitialPosition</rx:Name>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="rxs:Unit">
+        <rx:Name>HomeMotors</rx:Name>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="rxs:Unit">
+        <rx:Name>StopMotors</rx:Name>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="sys:Double">
+        <rx:Name>ManualSpoutDelta</rx:Name>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject" TypeArguments="sys:Tuple(sys:Boolean,sys:Double)">
+        <rx:Name>SetIsRightRewardAmount</rx:Name>
+      </Expression>
+      <Expression xsi:type="IncludeWorkflow" Path="Extensions\Visualizers.bonsai" />
+    </Nodes>
+    <Edges>
+      <Edge From="1" To="2" Label="Source1" />
+      <Edge From="4" To="5" Label="Source1" />
+      <Edge From="6" To="7" Label="Source1" />
+      <Edge From="7" To="8" Label="Source1" />
+      <Edge From="8" To="9" Label="Source1" />
+      <Edge From="10" To="11" Label="Source1" />
+      <Edge From="11" To="12" Label="Source1" />
+      <Edge From="12" To="13" Label="Source1" />
+      <Edge From="14" To="15" Label="Source1" />
+      <Edge From="15" To="16" Label="Source1" />
+      <Edge From="16" To="17" Label="Source1" />
+      <Edge From="18" To="19" Label="Source1" />
+      <Edge From="19" To="20" Label="Source1" />
+      <Edge From="20" To="21" Label="Source1" />
+      <Edge From="22" To="23" Label="Source1" />
+      <Edge From="23" To="24" Label="Source1" />
+      <Edge From="24" To="25" Label="Source1" />
+      <Edge From="26" To="27" Label="Source1" />
+      <Edge From="27" To="28" Label="Source1" />
+      <Edge From="28" To="29" Label="Source1" />
+      <Edge From="30" To="31" Label="Source1" />
+      <Edge From="31" To="32" Label="Source1" />
+      <Edge From="32" To="33" Label="Source1" />
+      <Edge From="34" To="35" Label="Source1" />
+      <Edge From="35" To="36" Label="Source1" />
+      <Edge From="36" To="37" Label="Source1" />
+      <Edge From="38" To="39" Label="Source1" />
+      <Edge From="39" To="40" Label="Source1" />
+      <Edge From="40" To="41" Label="Source1" />
+      <Edge From="42" To="43" Label="Source1" />
+      <Edge From="43" To="44" Label="Source1" />
+      <Edge From="45" To="46" Label="Source1" />
+      <Edge From="46" To="47" Label="Source1" />
+      <Edge From="49" To="50" Label="Source1" />
+      <Edge From="50" To="51" Label="Source1" />
+    </Edges>
+  </Workflow>
+</WorkflowBuilder>

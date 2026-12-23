@@ -8,7 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Numerics;
 using System.Windows.Forms;
-using AllenNeuralDynamics.Core.Design;
+using Bonsai.ImGui.Design;
 using AindDynamicForagingDataSchema;
 
 public class TrialTableVisualizer : BufferedVisualizer
