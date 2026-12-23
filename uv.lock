@@ -22,7 +22,7 @@ members = [
 
 [manifest.dependency-groups]
 dev = [
-    { name = "aind-behavior-dynamic-foraging", extras = ["data"], editable = "src/packages/aind_behavior_dynamic_foraging" },
+    { name = "aind-behavior-dynamic-foraging", editable = "src/packages/aind_behavior_dynamic_foraging" },
     { name = "aind-behavior-dynamic-foraging-metadata-mapper", editable = "src/packages/aind_behavior_dynamic_foraging_metadata_mapper" },
     { name = "codespell" },
     { name = "pytest" },
@@ -30,7 +30,7 @@ dev = [
     { name = "ruff", specifier = "==0.15.20" },
 ]
 docs = [
-    { name = "aind-behavior-dynamic-foraging", extras = ["data"], editable = "src/packages/aind_behavior_dynamic_foraging" },
+    { name = "aind-behavior-dynamic-foraging", editable = "src/packages/aind_behavior_dynamic_foraging" },
     { name = "aind-behavior-dynamic-foraging-curricula", editable = "src/packages/aind_behavior_dynamic_foraging_curricula" },
     { name = "autodoc-pydantic", extras = ["erdantic"] },
     { name = "furo" },
@@ -84,7 +84,6 @@ requires-dist = [
     { name = "pydantic-settings" },
     { name = "scikit-learn", specifier = ">=1.8.0" },
 ]
-provides-extras = ["data"]
 
 [[package]]
 name = "aind-behavior-dynamic-foraging-curricula"

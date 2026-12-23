@@ -184,7 +184,7 @@ class Behavior(Collection):
 class DynamicForagingDataset(Dataset):
     """A Dynamic Foraging dataset."""
 
-    version = "0.0.2"
+    version = "0.4.4"
 
     behavior = Behavior("behavior", name="Behavior", description="Data from the Behavior modality")
     metadata = Metadata(

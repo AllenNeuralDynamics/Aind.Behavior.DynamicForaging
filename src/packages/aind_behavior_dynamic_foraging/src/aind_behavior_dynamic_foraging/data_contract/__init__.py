@@ -9,6 +9,8 @@ from contraqctor.contract import ContractVersions, VersionRange
 from ._dataset import DynamicForagingDataset
 
 versions = ContractVersions(
-    VersionRange(">=0.0.2", DynamicForagingDataset),
+    VersionRange(">=0.4.4", DynamicForagingDataset),
+    # Sessions older than 0.4.4 are opened with the current contract on a best-effort basis.
+    VersionRange("<0.4.4", DynamicForagingDataset),
 )
 dataset = versions.open

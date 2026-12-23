@@ -31,8 +31,6 @@ Repository = "https://github.com/AllenNeuralDynamics/Aind.Behavior.DynamicForagi
 Issues = "https://github.com/AllenNeuralDynamics/Aind.Behavior.DynamicForaging/issues"
 Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.DynamicForaging/releases"
 
-[project.optional-dependencies]
-data = []
 
 [project.scripts]
 dynamic-foraging = "aind_behavior_dynamic_foraging.cli:main"
