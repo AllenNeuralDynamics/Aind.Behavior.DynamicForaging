@@ -26,8 +26,6 @@ def dataset(path: os.PathLike, version: str = __semver__) -> "Dataset":
 
 def render_dataset(version: str = __semver__) -> str:
     """Renders the dataset as a tree-like structure for visualization."""
-    from contraqctor.contract.utils import print_data_stream_tree_html
+    from contraqctor.contract.render import to_html
 
-    return print_data_stream_tree_html(
-        dataset(Path("<RootPath>"), version=version), show_missing_indicator=False, show_type=True
-    )
+    return to_html(dataset(Path("<RootPath>"), version=version).describe())

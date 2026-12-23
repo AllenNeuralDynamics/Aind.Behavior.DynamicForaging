@@ -70,19 +70,21 @@ def calculate_consumed_water(session_path: str | os.PathLike[str]) -> float:
 
     left_set_open_time_ms = dataset["HarpBehavior"]["PulseSupplyPort0"].load().data
     right_set_open_time_ms = dataset["HarpBehavior"]["PulseSupplyPort1"].load().data
-    output_set_stream = dataset["HarpBehavior"]["OutputSet"].load().data
-    writes = output_set_stream[output_set_stream["MessageType"] == "WRITE"]
+    output_set = dataset["HarpBehavior"]["OutputSet"]
+    output_set.demux_bit_masks = True
+    output_set_stream = output_set.load().data
+    writes = output_set_stream[output_set_stream["message_type"] == "Write"]
 
     left_ml = _calculate_side_volume_ml(
-        set_open_time_ms=left_set_open_time_ms["PulseSupplyPort0"],
-        delivery_times=writes[writes["SupplyPort0"].fillna(False).astype(bool)],
+        set_open_time_ms=left_set_open_time_ms["value"],
+        delivery_times=writes[writes["SUPPLY_PORT0"].fillna(False).astype(bool)],
         slope_g_per_s=float(left_calibration.slope),
         offset_g=float(left_calibration.offset),
     )
 
     right_ml = _calculate_side_volume_ml(
-        set_open_time_ms=right_set_open_time_ms["PulseSupplyPort1"],
-        delivery_times=writes[writes["SupplyPort1"].fillna(False).astype(bool)],
+        set_open_time_ms=right_set_open_time_ms["value"],
+        delivery_times=writes[writes["SUPPLY_PORT1"].fillna(False).astype(bool)],
         slope_g_per_s=float(right_calibration.slope),
         offset_g=float(right_calibration.offset),
     )
