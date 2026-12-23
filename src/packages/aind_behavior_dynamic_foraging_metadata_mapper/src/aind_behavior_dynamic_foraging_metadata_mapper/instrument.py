@@ -113,8 +113,8 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
                Stream name prefix
         """
         try:
-            high = getattr(harp_stream, f"{version_prefix.lower()}_version_high").data.iloc[0, 0]
-            low = getattr(harp_stream, f"{version_prefix.lower()}_version_low").data.iloc[0, 0]
+            high = getattr(harp_stream, f"{version_prefix.lower()}_version_high").data["value"].iloc[0]
+            low = getattr(harp_stream, f"{version_prefix.lower()}_version_low").data["value"].iloc[0]
             return f"{high}.{low}"
 
         except FileNotFoundError as e:
