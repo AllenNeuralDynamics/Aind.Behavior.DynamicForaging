@@ -20,7 +20,7 @@ readme = {file = "README.md", content-type = "text/markdown"}
 
 dependencies = [
     "aind_behavior_services>=0.13.5",
-    "contraqctor>=0.5.8",
+    "contraqctor>=0.7.1,<0.8",
     "pydantic-settings",
     "scikit-learn>=1.8.0",
 ]
@@ -31,8 +31,6 @@ Repository = "https://github.com/AllenNeuralDynamics/Aind.Behavior.DynamicForagi
 Issues = "https://github.com/AllenNeuralDynamics/Aind.Behavior.DynamicForaging/issues"
 Changelog = "https://github.com/AllenNeuralDynamics/Aind.Behavior.DynamicForaging/releases"
 
-[project.optional-dependencies]
-data = ["contraqctor>=0.6.0"]
 
 [project.scripts]
 dynamic-foraging = "aind_behavior_dynamic_foraging.cli:main"

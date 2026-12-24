@@ -42,10 +42,7 @@ def _patch_dataset(
     mock_trial_outcome.data = {"data": MagicMock(iloc=trials)}
 
     # trial generator
-    mock_software_events = MagicMock()
-    mock_software_events.__getitem__ = MagicMock(
-        side_effect=lambda key: mock_trial_spec if key == "TrialGeneratorSpec" else mock_trial_outcome
-    )
+    mock_software_events = MagicMock(trial_generator_spec=mock_trial_spec, trial_outcome=mock_trial_outcome)
 
     # trainer state
     mock_trainer_state = MagicMock(**{"data.stage.name": stage_name})
@@ -57,17 +54,13 @@ def _patch_dataset(
     else:
         mock_previous_metrics.data = prev_metrics
 
-    mock_behavior = MagicMock()
-    mock_behavior.__getitem__ = MagicMock(
-        side_effect=lambda key: {
-            "SoftwareEvents": mock_software_events,
-            "TrainerState": mock_trainer_state,
-            "PreviousMetrics": mock_previous_metrics,
-        }[key]
+    mock_behavior = MagicMock(
+        software_events=mock_software_events,
+        trainer_state=mock_trainer_state,
+        previous_metrics=mock_previous_metrics,
     )
 
-    mock_dataset = MagicMock()
-    mock_dataset.__getitem__ = MagicMock(return_value=mock_behavior)
+    mock_dataset = MagicMock(behavior=mock_behavior)
     return patch(
         "aind_behavior_dynamic_foraging_curricula.metrics.df_foraging_dataset",
         return_value=mock_dataset,

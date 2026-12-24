@@ -15,10 +15,10 @@ logger = logging.getLogger(__name__)
 
 def walk_through_session(data_directory: os.PathLike):
     dataset = df_foraging_dataset(data_directory)
-    software_events = dataset["Behavior"]["SoftwareEvents"]
+    software_events = dataset.behavior.software_events
     software_events.load_all()
 
-    trial_outcomes = software_events["TrialOutcome"].data["data"].iloc
+    trial_outcomes = software_events.trial_outcome.data["data"].iloc
     trial_generator = CoupledWarmupTrialGeneratorSpec().create_generator()
     for i, outcome in enumerate(trial_outcomes):
         trial_generator.update(TrialOutcome.model_validate(outcome))

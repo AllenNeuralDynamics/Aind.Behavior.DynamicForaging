@@ -113,8 +113,8 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
                Stream name prefix
         """
         try:
-            high = harp_stream[f"{version_prefix}VersionHigh"].data.iloc[0, 0]
-            low = harp_stream[f"{version_prefix}VersionLow"].data.iloc[0, 0]
+            high = getattr(harp_stream, f"{version_prefix.lower()}_version_high").data["value"].iloc[0]
+            low = getattr(harp_stream, f"{version_prefix.lower()}_version_low").data["value"].iloc[0]
             return f"{high}.{low}"
 
         except FileNotFoundError as e:
@@ -148,8 +148,7 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
         """
 
         dataset = df_foraging_dataset(self._data_path)
-        input_schemas = dataset["Behavior"]["InputSchemas"]
-        rig = AindDynamicForagingRig.model_validate(input_schemas["Rig"].data)
+        rig = dataset.metadata.rig.data
 
         components = []
         connections = []
@@ -197,7 +196,7 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
             components.append(assembly)
 
         # behavior board
-        behavior_board = dataset["Behavior"]["HarpBehavior"].load()
+        behavior_board = dataset.behavior.harp_behavior
         components.append(
             HarpDevice(
                 name="BehaviorBoard",
@@ -212,7 +211,7 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
         )
 
         # clock generator
-        clock_generator = dataset["Behavior"]["HarpClockGenerator"].load()
+        clock_generator = dataset.behavior.harp_clock_generator
         components.append(
             HarpDevice(
                 name="ClockGenerator",
@@ -226,7 +225,7 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
         )
 
         # sound card
-        sound_card = dataset["Behavior"]["HarpSoundCard"].load()
+        sound_card = dataset.behavior.harp_sound_card
         components.append(
             HarpDevice(
                 name="SoundCard",
@@ -242,7 +241,7 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
 
         # optional harp devices
         if rig.harp_lickometer_left:
-            left = dataset["Behavior"]["HarpLickometerLeft"].load()
+            left = dataset.behavior.harp_lickometer_left
             components.append(
                 HarpDevice(
                     name="LickometerLeft",
@@ -255,7 +254,7 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
                 )
             )
         if rig.harp_lickometer_right:
-            right = dataset["Behavior"]["HarpLickometerRight"].load()
+            right = dataset.behavior.harp_lickometer_right
             components.append(
                 HarpDevice(
                     name="LickometerRight",
@@ -268,7 +267,7 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
                 )
             )
         if rig.harp_sniff_detector:
-            sniff = dataset["Behavior"]["HarpSniffDetector"].load()
+            sniff = dataset.behavior.harp_sniff_detector
             components.append(
                 HarpDevice(
                     name="SniffDetector",
@@ -281,7 +280,7 @@ class AindInstrumentDataMapper(AindDataSchemaRigDataMapper):
                 )
             )
         if rig.harp_environment_sensor:
-            env_sen = dataset["Behavior"]["HarpEnvironmentSensor"].load()
+            env_sen = dataset.behavior.harp_environment_sensor
             components.append(
                 HarpDevice(
                     name="EnvironmentSensor",

@@ -23,7 +23,7 @@ dev = [
     "codespell",
     "pytest",
     "pytest-cov",
-    "aind-behavior-dynamic-foraging[data]",
+    "aind-behavior-dynamic-foraging",
     "aind-behavior-dynamic-foraging-metadata-mapper",
 ]
 
@@ -34,7 +34,7 @@ docs = [
     'autodoc_pydantic[erdantic]',
     'myst_parser',
     'sphinx-jsonschema',
-    'aind-behavior-dynamic-foraging[data]',
+    'aind-behavior-dynamic-foraging',
     'aind-behavior-dynamic-foraging-curricula',
 ]
 

@@ -51,7 +51,7 @@ namespace AindDynamicForagingDataSchema
     
         public AindDynamicForagingRig()
         {
-            _aindBehaviorServicesPkgVersion = "0.13.8";
+            _aindBehaviorServicesPkgVersion = "0.13.9";
             _version = "0.4.4";
             _triggeredCameraController = new CameraControllerSpinnakerCamera();
             _harpBehavior = new HarpBehavior();
@@ -611,7 +611,7 @@ namespace AindDynamicForagingDataSchema
     
         public AindDynamicForagingTaskParameters()
         {
-            _aindBehaviorServicesPkgVersion = "0.13.8";
+            _aindBehaviorServicesPkgVersion = "0.13.9";
             _trialGenerator = new TrialGeneratorSpec();
         }
     
@@ -4881,8 +4881,8 @@ namespace AindDynamicForagingDataSchema
     
         public Session()
         {
-            _aindBehaviorServicesPkgVersion = "0.13.8";
-            _version = "0.13.8";
+            _aindBehaviorServicesPkgVersion = "0.13.9";
+            _version = "0.13.9";
             _experimenter = new System.Collections.Generic.List<string>();
             _allowDirtyRepo = false;
             _skipHardwareValidation = false;
@@ -5405,10 +5405,10 @@ namespace AindDynamicForagingDataSchema
         }
     
         /// <summary>
-        /// Exposure time
+        /// Exposure time (microseconds)
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("exposure")]
-        [System.ComponentModel.DescriptionAttribute("Exposure time")]
+        [System.ComponentModel.DescriptionAttribute("Exposure time (microseconds)")]
         public int Exposure
         {
             get

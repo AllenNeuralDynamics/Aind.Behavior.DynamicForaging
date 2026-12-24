@@ -77,6 +77,12 @@ Once an experiment is collected, the primary data quality-control script can be 
 uv run dynamic-foraging data-qc <path-to-data-dir>
 ```
 
+To save the results (`results.json` and an `assets/` folder with the figures), add `--output-path`:
+
+```powershell
+uv run dynamic-foraging data-qc <path-to-data-dir> --output-path <results-folder>
+```
+
 ## 🔄 Regenerating schemas
 
 DSL schemas can be modified in `./src/packages/aind_behavior_dynamic_foraging/src/aind_behavior_dynamic_foraging/rig.py` (or `(...)/task_logic.py`).
