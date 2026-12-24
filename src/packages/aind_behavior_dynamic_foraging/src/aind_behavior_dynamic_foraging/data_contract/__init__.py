@@ -10,7 +10,6 @@ from ._dataset import DynamicForagingDataset
 
 versions = ContractVersions(
     VersionRange(">=0.4.4", DynamicForagingDataset),
-    # Sessions older than 0.4.4 are opened with the current contract on a best-effort basis.
-    VersionRange("<0.4.4", DynamicForagingDataset),
+    VersionRange("<0.4.4", DynamicForagingDataset, best_effort="no dedicated contract; loaded with the 0.4.4 contract"),
 )
 dataset = versions.open
