@@ -9,6 +9,7 @@ from contraqctor.contract.harp import (
 from contraqctor.contract.json import Json, PydanticModel, SoftwareEvents
 from contraqctor.contract.mux import MapFromPaths
 
+from .. import __semver__
 from ..rig import AindDynamicForagingRig
 from ..task_logic import AindDynamicForagingTaskLogic
 
@@ -186,7 +187,7 @@ class Behavior(Collection):
 class DynamicForagingDataset(Dataset):
     """A Dynamic Foraging dataset."""
 
-    version = "0.4.4"
+    version = __semver__
 
     behavior = Behavior("behavior", name="Behavior", description="Data from the Behavior modality")
     metadata = Metadata(
